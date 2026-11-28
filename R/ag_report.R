@@ -1,162 +1,219 @@
-#' Agente de Geração de Relatório Epidemiológico Completo (HTML)
+#' Gerador de Relatório Epidemiológico Automatizado (Otimizado para PDF)
 #'
-#' Gera um relatório HTML local contendo o resumo estatístico, tabelas cruzadas
-#' por micose, UF, ano, perfil sociodemográfico, ocupação agropecuária, CID-10
-#' e a tabela completa dos registros individuais.
-#'
-#' @param uf Rótulo da região ou UF analisada
-#' @param tabela_resumo Dataframe resumido principal
-#' @param parecer_llm Texto descritivo gerado pelo `ag_stats_interpret()`
-#' @param output_dir Pasta onde o arquivo HTML será salvo
-#' @param dados_completos Dataframe completo higienizado para gerar todas as seções
-#' @return Caminho do arquivo HTML gerado
+#' @param uf Texto identificando a região, UF ou recorte do estudo
+#' @param tabela_resumo Dataframe único ou lista nomeada de dataframes
+#' @param parecer_llm Texto interpretativo gerado por ag_stats_interpret()
+#' @param output_dir Diretório de saída para salvar o arquivo HTML
+#' @param nome_arquivo Nome opcional do arquivo de saída (sem extensão)
+#' @return Caminho invisível do arquivo HTML gerado
 #' @export
-ag_report_generate <- function(uf = "Centro_Oeste",
+ag_report_generate <- function(uf,
                                tabela_resumo,
                                parecer_llm = "",
                                output_dir = "resultados",
-                               dados_completos = NULL) {
-  message("[ag-report]: Compilando relatório epidemiológico completo em HTML...")
-  
-  # Garante que a pasta de resultados existe
+                               nome_arquivo = NULL) {
   if (!dir.exists(output_dir)) {
-    dir.create(output_dir, recursive = TRUE)
+    dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
   }
-  
-    # Caminhos dos arquivos R Markdown e HTML
-  rmd_temp <- tempfile(fileext = ".Rmd")
-  html_saida <- file.path(output_dir, paste0("Relatorio_Completo_", uf, ".html"))
-  
-  linhas_rmd <- c(
-    "---",
-    paste0("title: \"Relatório Epidemiológico Completo — ", uf, "\""),
-    paste0("date: \"Gerado em: ", format(Sys.time(), "%d/%m/%Y às %H:%M"), "\""),
-    "output:",
-    "  html_document:",
-    "    toc: true",
-    "    toc_float: true",
-    "    theme: cosmo",
-    "---",
-    "",
-    "<style>",
-    "  body { font-size: 14px; }",
-    "  table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }",
-    "  th { background-color: #2c3e50; color: white; padding: 8px; text-align: left; }",
-    "  td { padding: 6px 8px; border-bottom: 1px solid #ddd; }",
-    "  tr:nth-child(even) { background-color: #f9f9f9; }",
-    "  .caixa-tabela { max-height: 520px; overflow-y: auto; overflow-x: auto; border: 1px solid #ccc; padding: 6px; margin-bottom: 25px; }",
-    "  .resumo-box { background: #f4f6f9; border-left: 4px solid #2c3e50; padding: 12px 16px; margin-bottom: 20px; }",
-    "</style>",
-    "",
-    "```{r setup, include=FALSE}",
-    "knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)",
-    "library(dplyr)",
-    "```",
-    "",
-    "<div class=\"resumo-box\">",
-    paste0("**Síntese Automática:** ", parecer_llm),
-    "</div>",
-    "",
-    "## 1. Óbitos por Micose Sistêmica e Tipo de Registro",
-    "",
-    "```{r tab-principal}",
-    "if (!is.null(dados_completos) && nrow(dados_completos) > 0) {",
-    "  tab1 <- dados_completos %>%",
-    "    count(grupo_micose, tipo_registro, name = \"obitos\") %>%",
-    "    tidyr::pivot_wider(names_from = tipo_registro, values_from = obitos, values_fill = 0) %>%",
-    "    mutate(Total = rowSums(across(where(is.numeric)))) %>%",
-    "    arrange(desc(Total)) %>%",
-    "    mutate(`Percentual (%)` = round(100 * Total / sum(Total), 2))",
-    "  knitr::kable(tab1)",
-    "} else {",
-    "  knitr::kable(tabela_resumo)",
-    "}",
-    "```",
-    "",
-    "```{r secoes-completas, results='asis'}",
-    "if (!is.null(dados_completos) && nrow(dados_completos) > 0) {",
-    "  cat('\\n## 2. Distribuição por Estado (UF) e Ano\\n\\n')",
-    "  tab_uf_ano <- dados_completos %>%",
-    "    count(uf, ano, name = 'obitos') %>%",
-    "    arrange(ano) %>%",
-    "    tidyr::pivot_wider(names_from = ano, values_from = obitos, values_fill = 0) %>%",
-    "    mutate(Total_UF = rowSums(across(where(is.numeric)))) %>%",
-    "    arrange(desc(Total_UF))",
-    "  print(knitr::kable(tab_uf_ano))",
-    "",
-    "  cat('\\n## 3. Perfil Ocupacional (Agropecuária) e Sociodemográfico\\n\\n')",
-    "  cat('### 3.1 Ocupação Agropecuária (CBO Grupo 6)\\n\\n')",
-    "  tab_agro <- dados_completos %>%",
-    "    count(trabalho_agro, name = 'Total_Obitos', sort = TRUE) %>%",
-    "    mutate(`Percentual (%)` = round(100 * Total_Obitos / sum(Total_Obitos), 2))",
-    "  print(knitr::kable(tab_agro))",
-    "",
-    "  cat('\\n### 3.2 Sexo\\n\\n')",
-    "  tab_sexo <- dados_completos %>%",
-    "    count(sexo_padrao, name = 'Total_Obitos', sort = TRUE) %>%",
-    "    mutate(`Percentual (%)` = round(100 * Total_Obitos / sum(Total_Obitos), 2))",
-    "  print(knitr::kable(tab_sexo))",
-    "",
-    "  cat('\\n### 3.3 Faixa Etária\\n\\n')",
-    "  tab_idade <- dados_completos %>%",
-    "    count(faixa_etaria, name = 'Total_Obitos') %>%",
-    "    mutate(`Percentual (%)` = round(100 * Total_Obitos / sum(Total_Obitos), 2))",
-    "  print(knitr::kable(tab_idade))",
-    "",
-    "  cat('\\n### 3.4 Raça / Cor\\n\\n')",
-    "  tab_raca <- dados_completos %>%",
-    "    count(raca_padrao, name = 'Total_Obitos', sort = TRUE) %>%",
-    "    mutate(`Percentual (%)` = round(100 * Total_Obitos / sum(Total_Obitos), 2))",
-    "  print(knitr::kable(tab_raca))",
-    "",
-    "  if ('LOCOCOR' %in% names(dados_completos)) {",
-    "    cat('\\n### 3.5 Local de Ocorrência do Óbito\\n\\n')",
-    "    tab_local <- dados_completos %>%",
-    "      count(LOCOCOR, name = 'Total_Obitos', sort = TRUE) %>%",
-    "      mutate(`Percentual (%)` = round(100 * Total_Obitos / sum(Total_Obitos), 2))",
-    "    print(knitr::kable(tab_local))",
-    "  }",
-    "",
-    "  col_esc <- intersect(c('ESC2010', 'ESC'), names(dados_completos))[1]",
-    "  if (!is.na(col_esc)) {",
-    "    cat('\\n### 3.6 Escolaridade\\n\\n')",
-    "    tab_esc <- dados_completos %>%",
-    "      count(.data[[col_esc]], name = 'Total_Obitos', sort = TRUE) %>%",
-    "      mutate(`Percentual (%)` = round(100 * Total_Obitos / sum(Total_Obitos), 2))",
-    "    print(knitr::kable(tab_esc))",
-    "  }",
-    "",
-    "  cat('\\n## 4. Detalhamento por Código CID-10 Específico\\n\\n')",
-    "  tab_cids <- dados_completos %>%",
-    "    count(grupo_micose, cid_fungico_principal, CAUSABAS, name = 'Total_Obitos', sort = TRUE) %>%",
-    "    mutate(`Percentual (%)` = round(100 * Total_Obitos / sum(Total_Obitos), 2))",
-    "  print(knitr::kable(tab_cids))",
-    "",
-    "  cat('\\n## 5. Base Individual Completa (Todos os Registros)\\n\\n')",
-    "  cat('<div class=\"caixa-tabela\">\\n')",
-    "  cols_exibir <- intersect(c(",
-    "    'uf', 'ano', 'DTOBITO', 'municipio_residencia', 'grupo_micose',",
-    "    'cid_fungico_principal', 'cids_fungicos_encontrados', 'tipo_registro',",
-    "    'CAUSABAS', 'LINHAA', 'LINHAB', 'LINHAC', 'LINHAD', 'LINHAII',",
-    "    'idade_anos', 'faixa_etaria', 'sexo_padrao', 'raca_padrao',",
-    "    'trabalho_agro', 'OCUP', 'LOCOCOR'",
-    "  ), names(dados_completos))",
-    "  print(knitr::kable(dados_completos[, cols_exibir, drop = FALSE]))",
-    "  cat('\\n</div>\\n')",
-    "}",
-    "```"
+
+  limpar_titulo_pt <- function(txt) {
+    txt <- gsub("_", " ", as.character(txt))
+    txt <- gsub("\\bCentro Oeste\\b", "Centro-Oeste", txt, ignore.case = TRUE)
+    txt <- gsub("\\bSobrevoo SIM\\b", "Sobrevoo Epidemiológico (SIM-DO)", txt, ignore.case = TRUE)
+    txt <- gsub("\\bSobrevoo SIH\\b", "Sobrevoo Hospitalar (SIH-RD)", txt, ignore.case = TRUE)
+    gsub("\\s+", " ", trimws(txt))
+  }
+
+  limpar_colunas_pt <- function(df) {
+    mapa_nomes <- c(
+      "Fungo_Nome" = "Etiologia Fúngica (CID-10)",
+      "fungo_nome" = "Etiologia Fúngica (CID-10)",
+      "cid_3d" = "CID-10 (3 dígitos)",
+      "cid_4d" = "CID-10 (4 dígitos)",
+      "Status_Imunologico" = "Perfil Imunológico",
+      "status_imunologico" = "Perfil Imunológico",
+      "Abrangencia" = "Abrangência Clínica",
+      "abrangencia" = "Abrangência Clínica",
+      "obitos" = "Óbitos (n)",
+      "internacoes" = "Internações (n)",
+      "casos" = "Casos (n)",
+      "pct" = "Proporção (%)",
+      "pct_basica" = "Causa Básica (%)",
+      "Causa_associada" = "Causa Associada (n)",
+      "Causa_basica" = "Causa Básica (n)",
+      "uf_regi" = "UF / Região",
+      "uf" = "UF",
+      "ano_obito" = "Ano do Óbito",
+      "ano" = "Ano",
+      "sexo_cat" = "Sexo",
+      "faixa_etaria_cat" = "Faixa Etária",
+      "raca_cat" = "Raça / Cor",
+      "trabalho_agro_cat" = "Ocupação Agropecuária",
+      "local_ocorrencia_cat" = "Local de Ocorrência",
+      "tipo_registro" = "Tipo de Menção"
+    )
+
+    nomes_atuais <- names(df)
+    names(df) <- vapply(nomes_atuais, function(col) {
+      if (col %in% names(mapa_nomes)) {
+        mapa_nomes[[col]]
+      } else {
+        limpo <- gsub("_", " ", col)
+        paste0(toupper(substr(limpo, 1, 1)), substr(limpo, 2, nchar(limpo)))
+      }
+    }, character(1))
+    df
+  }
+
+  titulo_limpo <- limpar_titulo_pt(uf)
+
+  if (is.data.frame(tabela_resumo)) {
+    lista_tabelas <- list("Resumo dos Dados Epidemiológicos" = tabela_resumo)
+  } else if (is.list(tabela_resumo)) {
+    lista_tabelas <- tabela_resumo
+    if (is.null(names(lista_tabelas))) {
+      names(lista_tabelas) <- paste("Tabela", seq_along(lista_tabelas))
+    } else {
+      names(lista_tabelas) <- vapply(names(lista_tabelas), limpar_titulo_pt, character(1))
+    }
+  } else {
+    stop("O argumento 'tabela_resumo' deve ser um data.frame ou uma lista de data.frames.")
+  }
+
+  blocos_tabelas_html <- vapply(seq_along(lista_tabelas), function(i) {
+    nome_sec <- names(lista_tabelas)[i]
+    df_limpo <- limpar_colunas_pt(lista_tabelas[[i]])
+
+    df_fmt <- as.data.frame(lapply(df_limpo, function(col) {
+      if (is.numeric(col) && !is.integer(col) && any(col %% 1 != 0, na.rm = TRUE)) {
+        format(round(col, 2), nsmall = 2, big.mark = ".", decimal.mark = ",")
+      } else if (is.numeric(col)) {
+        format(col, big.mark = ".", decimal.mark = ",")
+      } else {
+        as.character(col)
+      }
+    }), stringsAsFactors = FALSE, check.names = FALSE)
+
+    ths <- paste0("<th>", names(df_fmt), "</th>", collapse = "")
+    trs <- apply(df_fmt, 1, function(linha) {
+      tds <- paste0("<td>", ifelse(is.na(linha) | linha == "NA", "—", linha), "</td>", collapse = "")
+      paste0("<tr>", tds, "</tr>")
+    })
+
+    paste0(
+      '<section class="bloco-tabela">',
+      '<h3>', nome_sec, '</h3>',
+      '<div class="table-wrapper">',
+      '<table><thead><tr>', ths, '</tr></thead><tbody>',
+      paste(trs, collapse = "\n"),
+      '</tbody></table></div></section>'
+    )
+  }, character(1))
+
+  html_completo <- paste0(
+    '<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Relatório Epidemiológico - ', titulo_limpo, '</title>
+<style>
+  @page { size: A4 portrait; margin: 18mm 15mm 18mm 15mm; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: #1f2937;
+    line-height: 1.5;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: #ffffff;
+  }
+  header { border-bottom: 3px solid #001437; padding-bottom: 12px; margin-bottom: 24px; }
+  h1 { color: #001437; font-size: 22px; margin: 0 0 6px 0; }
+  .subtitulo { color: #4b5563; font-size: 15px; font-weight: 600; margin: 0; }
+  h2 {
+    color: #001437;
+    font-size: 17px;
+    border-left: 4px solid #001437;
+    padding-left: 10px;
+    margin-top: 28px;
+    margin-bottom: 12px;
+  }
+  h3 { color: #111827; font-size: 14px; margin: 18px 0 8px 0; }
+  .bloco-tabela {
+    display: block;
+    width: 100%;
+    clear: both;
+    margin-bottom: 22px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .table-wrapper { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th {
+    background-color: #001437;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid #001437;
+  }
+  td { padding: 7px 10px; border-bottom: 1px solid #d1d5db; word-wrap: break-word; }
+  tr:nth-child(even) td { background-color: #f8fafc; }
+  .parecer-box {
+    background-color: #f1f5f9;
+    border-left: 4px solid #001437;
+    padding: 14px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  footer {
+    margin-top: 32px;
+    padding-top: 10px;
+    border-top: 1px solid #d1d5db;
+    font-size: 11px;
+    color: #6b7280;
+    text-align: right;
+  }
+  @media print {
+    body { max-width: 100%; padding: 0; margin: 0; }
+    .table-wrapper { overflow: visible; }
+    table { font-size: 10px; }
+    th, td { padding: 5px 7px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Relatório Epidemiológico Automatizado</h1>
+    <p class="subtitulo">', titulo_limpo, '</p>
+  </header>
+
+  <h2>1. Síntese Estatística Automatizada</h2>
+  <div class="parecer-box">',
+    ifelse(is.null(parecer_llm) || trimws(parecer_llm) == "",
+           "Síntese estatística gerada localmente a partir dos microdados do DATASUS.",
+           parecer_llm),
+  '</div>
+
+  <h2>2. Tabelas Descritivas dos Achados</h2>',
+  paste(blocos_tabelas_html, collapse = "\n"),
+  '<footer>
+    Relatório gerado automaticamente pelo pacote <strong>statsdatasus</strong>.
+  </footer>
+</body>
+</html>'
   )
 
-  writeLines(linhas_rmd, con = rmd_temp, useBytes = TRUE)
+  slug_arquivo <- if (is.null(nome_arquivo)) {
+    gsub("[^A-Za-z0-9_-]", "_", uf)
+  } else {
+    nome_arquivo
+  }
+  caminho_saida <- file.path(output_dir, paste0("relatorio_epidemiologico_", slug_arquivo, ".html"))
+  writeLines(html_completo, con = caminho_saida, useBytes = TRUE)
 
-    rmarkdown::render(
-    input = rmd_temp,
-    output_file = basename(html_saida),
-    output_dir = dirname(html_saida),
-      quiet = TRUE
-    )
-  
-  unlink(rmd_temp)
-  message("[ag-report]: Relatório HTML completo gerado em: ", html_saida)
-  return(normalizePath(html_saida, mustWork = FALSE))
+  message("[ag-report]: Relatório HTML otimizado para PDF gerado em: ", caminho_saida)
+  invisible(caminho_saida)
 }

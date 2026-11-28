@@ -2,20 +2,30 @@
 % Please edit documentation in R/ag_report.R
 \name{ag_report_generate}
 \alias{ag_report_generate}
-\title{Agente de Geração de Relatórios Automatizados (ag_report)}
+\title{Gerador de Relatório Epidemiológico Automatizado (Otimizado para PDF)}
 \usage{
-ag_report_generate(uf, tabela_resumo, parecer_llm, output_dir = "resultados")
+ag_report_generate(
+  uf,
+  tabela_resumo,
+  parecer_llm = "",
+  output_dir = "resultados",
+  nome_arquivo = NULL
+)
 }
 \arguments{
-\item{uf}{Sigla da Unidade da Federação}
+\item{uf}{Texto identificando a região, UF ou recorte do estudo}
 
-\item{tabela_resumo}{Dataframe com os dados consolidados}
+\item{tabela_resumo}{Dataframe único ou lista nomeada de dataframes}
 
-\item{parecer_llm}{Texto gerado pelo agente estatístico (ellmer)}
+\item{parecer_llm}{Texto interpretativo gerado por ag_stats_interpret()}
 
-\item{output_dir}{Pasta onde o relatório final será salvo}
+\item{output_dir}{Diretório de saída para salvar o arquivo HTML}
+
+\item{nome_arquivo}{Nome opcional do arquivo de saída (sem extensão)}
+}
+\value{
+Caminho invisível do arquivo HTML gerado
 }
 \description{
-Compila os resultados da análise epidemiológica e os pareceres da LLM
-em um relatório estruturado em R Markdown / HTML.
+Gerador de Relatório Epidemiológico Automatizado (Otimizado para PDF)
 }

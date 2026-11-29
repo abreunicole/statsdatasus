@@ -2,7 +2,7 @@
   <img src="man/figures/Banner-statsdatasus.png" alt="statsdatasus banner" width="100%" />
 </p>
 
-# statsdatasus <img src="man/figures/logo-statsdatasus.png" align="right" height="138" alt="logo" /> <img src="https://img.shields.io/badge/R-%3E%3D4.1.0-blue.svg" align="right" alt="R version" />
+# statsdatasus <img src="man/figures/logo-statsdatasus.png" align="left" height="25" alt="logo" /> <img src="https://img.shields.io/badge/R-%3E%3D4.1.0-blue.svg" align="right" alt="R version" />
 
 <!-- badges: start -->
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)

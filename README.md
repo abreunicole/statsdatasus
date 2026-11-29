@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="man/banner.png" alt="statsdatasus banner" width="100%" />
+  <img src="man/figures/Banner-statsdatasus.png" alt="statsdatasus banner" width="100%" />
 </p>
 
 # statsdatasus <img src="https://img.shields.io/badge/R-%3E%3D4.1.0-blue.svg" align="right" alt="R version" />

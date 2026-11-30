@@ -1,5 +1,7 @@
 # statsdatasus ![R version](https://img.shields.io/badge/R-%3E%3D4.1.0-blue.svg)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24692628.svg)](https://doi.org/10.5281/zenodo.24692628)
+
 > **Automação epidemiológica modular para extração, higienização,
 > síntese estatística e geração de relatórios a partir de microdados do
 > DATASUS (SIM-DO e SIH-RD).**

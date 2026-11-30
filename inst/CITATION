@@ -1,0 +1,11 @@
+bibentry(
+  bibtype = "Manual",
+  title   = "{statsdatasus}: Pipeline Epidemiológico e Estatístico para Microdados do DATASUS",
+  author  = c(
+    person("Nicole", "Abreu"),
+    person("Kaique", "Pires")
+  ),
+  year    = "2026",
+  note    = "R package version 0.1.0",
+  url     = "https://github.com/abreunicole/statsdatasus"
+)

@@ -4,6 +4,8 @@
   <img src="https://img.shields.io/badge/R-%3E%3D4.1.0-blue.svg" alt="R version" />
 </h1>
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24692628.svg)](https://doi.org/10.5281/zenodo.24692628)
+
 <!-- badges: start -->
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![Data Source: DATASUS](https://img.shields.io/badge/Data%20Source-DATASUS%20(SIM%20%7C%20SIH)-2E8B57.svg)](https://datasus.saude.gov.br/)

@@ -5,7 +5,7 @@
 - **[Nicole Abreu](https://github.com/abreunicole)**. Author,
   maintainer.
 
-- **Kaique Oires**. Author.
+- **[Kaique Pires](https://github.com/Kaiquejp)**. Author.
 
 ## Citation
 

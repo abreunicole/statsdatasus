@@ -5,7 +5,9 @@ Authors@R: c(
     person("Nicole", "Abreu", , "nicole.abreu@sou.ufmt.br", role = c("aut", "cre")),
     person("Kaique", "Pires", , "kaique.pires@sou.ufmt.br", role = "aut")
   )
-Description: What the package does (one paragraph).
+Description: Pipeline epidemiológico e estatístico modular em R para
+    extração, higienização, síntese descritiva e geração de relatórios
+    reprodutíveis a partir de microdados do DATASUS (SIM-DO e SIH-RD).
 License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8

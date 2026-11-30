@@ -3,7 +3,7 @@ Title: Pipeline Epidemiológico e Estatístico para Microdados do DATASUS
 Version: 0.1.0
 Authors@R: c(
     person("Nicole", "Abreu", , "nicole.abreu@sou.ufmt.br", role = c("aut", "cre")),
-    person("Kaique", "Oires", , "kaique.pires@sou.ufmt.br", role = "aut")
+    person("Kaique", "Pires", , "kaique.pires@sou.ufmt.br", role = "aut")
   )
 Description: What the package does (one paragraph).
 License: MIT + file LICENSE

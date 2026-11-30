@@ -1,8 +1,10 @@
 Package: statsdatasus
 Title: Pipeline Epidemiológico e Estatístico para Microdados do DATASUS
 Version: 0.1.0
-Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
+Authors@R: c(
+    person("Nicole", "Abreu", , "nicole.abreu@sou.ufmt.br", role = c("aut", "cre")),
+    person("Kaique", "Oires", , "kaique.pires@sou.ufmt.br", role = "aut")
+  )
 Description: What the package does (one paragraph).
 License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1

@@ -40,6 +40,9 @@ Projetado sob uma arquitetura de **agentes modulares desacoplados**, o núcleo d
 └──────────────────────┘     └──────────────────────┘     └──────────────────────┘     └──────────────────────┘
    SIM-DO / SIH-RD              Padronização CID/CBO         Tabelas & Resumo             Relatório HTML + CSV
    (microdatasus)               Idade, Faixa & Ano           Descritivo Offline           (knitr / rmarkdown)
+```
+
+---
 
 ## Como citar
 

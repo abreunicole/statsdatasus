@@ -46,14 +46,16 @@ geográficos específicos fiquem isolados nos scripts de cada pesquisa.
 
 ## 🏗️ Arquitetura do Pipeline
 
-\`\`\`text ┌──────────────────────┐ ┌──────────────────────┐
-┌──────────────────────┐ ┌──────────────────────┐ │ 1. INGESTÃO │ │ 2.
-HIGIENIZAÇÃO │ │ 3. SÍNTESE │ │ 4. RELATÓRIO │ │ ag_fetch_datasus() │
-──▶ │ ag_clean_datasus() │ ──▶ │ ag_stats_interpret() │ ──▶ │
-ag_report_generate() │ └──────────────────────┘ └──────────────────────┘
-└──────────────────────┘ └──────────────────────┘ SIM-DO / SIH-RD
-Padronização CID/CBO Tabelas & Resumo Relatório HTML + CSV
-(microdatasus) Idade, Faixa & Ano Descritivo Offline (knitr / rmarkdown)
+``` text
+┌──────────────────────┐     ┌──────────────────────┐     ┌──────────────────────┐     ┌──────────────────────┐
+│  1. INGESTÃO         │     │  2. HIGIENIZAÇÃO     │     │  3. SÍNTESE          │     │  4. RELATÓRIO        │
+│  ag_fetch_datasus()  │ ──▶ │  ag_clean_datasus()  │ ──▶ │ ag_stats_interpret() │ ──▶ │ ag_report_generate() │
+└──────────────────────┘     └──────────────────────┘     └──────────────────────┘     └──────────────────────┘
+   SIM-DO / SIH-RD              Padronização CID/CBO         Tabelas & Resumo             Relatório HTML + CSV
+   (microdatasus)               Idade, Faixa & Ano           Descritivo Offline           (knitr / rmarkdown)
+```
+
+------------------------------------------------------------------------
 
 ## Como citar
 

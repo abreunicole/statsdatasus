@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">statsdatasus</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,13 @@
 <div class="section level2">
 <h2 id="building_construction-arquitetura-do-pipeline">🏗️ Arquitetura do Pipeline<a class="anchor" aria-label="anchor" href="#building_construction-arquitetura-do-pipeline"></a>
 </h2>
-<p>```text ┌──────────────────────┐ ┌──────────────────────┐ ┌──────────────────────┐ ┌──────────────────────┐ │ 1. INGESTÃO │ │ 2. HIGIENIZAÇÃO │ │ 3. SÍNTESE │ │ 4. RELATÓRIO │ │ ag_fetch_datasus() │ ──▶ │ ag_clean_datasus() │ ──▶ │ ag_stats_interpret() │ ──▶ │ ag_report_generate() │ └──────────────────────┘ └──────────────────────┘ └──────────────────────┘ └──────────────────────┘ SIM-DO / SIH-RD Padronização CID/CBO Tabelas &amp; Resumo Relatório HTML + CSV (microdatasus) Idade, Faixa &amp; Ano Descritivo Offline (knitr / rmarkdown)</p>
+<pre class="text"><code>┌──────────────────────┐     ┌──────────────────────┐     ┌──────────────────────┐     ┌──────────────────────┐
+│  1. INGESTÃO         │     │  2. HIGIENIZAÇÃO     │     │  3. SÍNTESE          │     │  4. RELATÓRIO        │
+│  ag_fetch_datasus()  │ ──▶ │  ag_clean_datasus()  │ ──▶ │ ag_stats_interpret() │ ──▶ │ ag_report_generate() │
+└──────────────────────┘     └──────────────────────┘     └──────────────────────┘     └──────────────────────┘
+   SIM-DO / SIH-RD              Padronização CID/CBO         Tabelas &amp; Resumo             Relatório HTML + CSV
+   (microdatasus)               Idade, Faixa &amp; Ano           Descritivo Offline           (knitr / rmarkdown)</code></pre>
+<hr>
 </div>
 <div class="section level2">
 <h2 id="como-citar">Como citar<a class="anchor" aria-label="anchor" href="#como-citar"></a>

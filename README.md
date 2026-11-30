@@ -56,6 +56,7 @@ install.packages(
   "statsdatasus",
   repos = c("[https://abreunicole.r-universe.dev](https://abreunicole.r-universe.dev)", "[https://cloud.r-project.org](https://cloud.r-project.org)")
 )
+```
 
 ---
 

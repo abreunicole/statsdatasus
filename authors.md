@@ -6,14 +6,14 @@
 
 ## Citation
 
-Last F (2026). *statsdatasus: Pipeline Epidemiológico e Estatístico para
-Microdados do DATASUS*. R package version 0.0.0.9000,
-<https://abreunicole.github.io/statsdatasus/>.
+Abreu N, Pires K (2026). *statsdatasus: Pipeline Epidemiológico e
+Estatístico para Microdados do DATASUS*. R package version 0.1.0,
+<https://github.com/abreunicole/statsdatasus>.
 
     @Manual{,
-      title = {statsdatasus: Pipeline Epidemiológico e Estatístico para Microdados do DATASUS},
-      author = {First Last},
+      title = {{statsdatasus}: Pipeline Epidemiológico e Estatístico para Microdados do DATASUS},
+      author = {Nicole Abreu and Kaique Pires},
       year = {2026},
-      note = {R package version 0.0.0.9000},
-      url = {https://abreunicole.github.io/statsdatasus/},
+      note = {R package version 0.1.0},
+      url = {https://github.com/abreunicole/statsdatasus},
     }

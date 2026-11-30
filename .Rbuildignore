@@ -7,3 +7,7 @@
 ^repositorio\.Rproj$
 ^statsdatasus$
 ^\.vscdb$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^\.github$

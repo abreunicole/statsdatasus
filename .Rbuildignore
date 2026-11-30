@@ -8,3 +8,4 @@
 ^statsdatasus$
 ^\.vscdb$
 ^LICENSE\.md$
+^data-raw$

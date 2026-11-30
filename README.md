@@ -40,3 +40,15 @@ Projetado sob uma arquitetura de **agentes modulares desacoplados**, o núcleo d
 └──────────────────────┘     └──────────────────────┘     └──────────────────────┘     └──────────────────────┘
    SIM-DO / SIH-RD              Padronização CID/CBO         Tabelas & Resumo             Relatório HTML + CSV
    (microdatasus)               Idade, Faixa & Ano           Descritivo Offline           (knitr / rmarkdown)
+
+## Como citar
+
+Abreu, Nicole; Pires, Kaique (2026). *statsdatasus: Pipeline Epidemiológico e Estatístico para Microdados do DATASUS*. Pacote R. https://doi.org/10.5281/zenodo.24692628
+
+O DOI acima vale para todas as versões. Cada versão tem também o seu próprio DOI, listado na página do Zenodo.
+
+No R, `citation("statsdatasus")` mostra a citação com a versão instalada e a entrada BibTeX.
+
+## Logo
+
+O logo homenageia os experimentos de Emílio Ribas e Adolpho Lutz no Hospital de Isolamento de São Paulo (1902–1903), que comprovaram a transmissão da febre amarela pelo mosquito *Aedes aegypti* (*Stegomyia fasciata*) e inauguraram o controle vetorial na vigilância epidemiológica brasileira. Ele reproduz esquematicamente a câmara dividida por tela milimétrica descrita em *O Mosquito considerado como agente da propagação da febre amarela* (1903): a câmara exposta ao vetor (pontos vermelhos e curva de tendência) separada pela tela (linha tracejada dourada) da câmara com fômites isolados (malha azul). O script que gera o logo está em `data-raw/logo.R`; veja os créditos completos em `data-raw/README.md`.

@@ -1,6 +1,43 @@
-url: [https://abreunicole.github.io/statsdatasus/]
+url: https://abreunicole.github.io/statsdatasus/
+
 template:
   bootstrap: 5
+  bslib:
+    primary: "#001437"
+    link-color: "#001437"
+    link-hover-color: "#b8860b"
+  params:
+    ganalytics: ~
+
 home:
+  title: "statsdatasus • Pipeline Epidemiológico e Estatístico para Microdados do DATASUS"
+  description: "Automação epidemiológica modular em R para extração, higienização, síntese estatística e geração de relatórios a partir de microdados do DATASUS (SIM-DO e SIH-RD)."
   sidebar:
     structure: [links, license, community, citation, authors, dev]
+
+navbar:
+  bg: primary
+  type: dark
+  structure:
+    left:  [intro, reference, articles, news]
+    right: [search, github]
+  components:
+    github:
+      icon: fab fa-github fa-lg
+      href: https://github.com/abreunicole/statsdatasus
+      aria-label: GitHub
+
+reference:
+  - title: "Agentes Modulares do Pipeline"
+    desc: "Funções principais para extração, limpeza, síntese estatística e geração de relatórios."
+    contents:
+      - ag_fetch_datasus
+      - ag_clean_datasus
+      - ag_stats_interpret
+      - ag_report_generate
+
+authors:
+  Nicole Abreu:
+    href: https://github.com/abreunicole
+  Kaique Pires:
+    href: https://github.com/Kaiquejp

@@ -2,7 +2,9 @@
 
 ## Authors
 
-- **First Last**. Author, maintainer.
+- **Nicole Abreu**. Author, maintainer.
+
+- **Kaique Oires**. Author.
 
 ## Citation
 

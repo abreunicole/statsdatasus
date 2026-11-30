@@ -67,9 +67,13 @@ pelo **R-Universe** usando o
 [`install.packages()`](https://rdrr.io/r/utils/install.packages.html)
 nativo do R (recomendado, sem depender do `remotes` ou limites de API):
 
-\`\`\`r install.packages( “statsdatasus”, repos =
-c(“<https://abreunicole.r-universe.dev>”,
-“<https://cloud.r-project.org>”) )
+``` r
+
+install.packages(
+  "statsdatasus",
+  repos = c("[https://abreunicole.r-universe.dev](https://abreunicole.r-universe.dev)", "[https://cloud.r-project.org](https://cloud.r-project.org)")
+)
+```
 
 ------------------------------------------------------------------------
 

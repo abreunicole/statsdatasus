@@ -57,6 +57,22 @@ geográficos específicos fiquem isolados nos scripts de cada pesquisa.
 
 ------------------------------------------------------------------------
 
+## 📦 Instalação
+
+[![statsdatasus status
+badge](https://abreunicole.r-universe.dev/badges/statsdatasus)](https://abreunicole.r-universe.dev/statsdatasus)
+
+Você pode instalar a versão compilada do **`statsdatasus`** diretamente
+pelo **R-Universe** usando o
+[`install.packages()`](https://rdrr.io/r/utils/install.packages.html)
+nativo do R (recomendado, sem depender do `remotes` ou limites de API):
+
+\`\`\`r install.packages( “statsdatasus”, repos =
+c(“<https://abreunicole.r-universe.dev>”,
+“<https://cloud.r-project.org>”) )
+
+------------------------------------------------------------------------
+
 ## Como citar
 
 Abreu, Nicole; Pires, Kaique (2026). *statsdatasus: Pipeline

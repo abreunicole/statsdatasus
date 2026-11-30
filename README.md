@@ -7,6 +7,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24692628.svg)](https://doi.org/10.5281/zenodo.24692628)
 
 <!-- badges: start -->
+[![statsdatasus status badge](https://abreunicole.r-universe.dev/badges/statsdatasus)](https://abreunicole.r-universe.dev/statsdatasus)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![Data Source: DATASUS](https://img.shields.io/badge/Data%20Source-DATASUS%20(SIM%20%7C%20SIH)-2E8B57.svg)](https://datasus.saude.gov.br/)
 [![Epidemiology: STROBE](https://img.shields.io/badge/Standards-STROBE%20Compliant-blueviolet.svg)](https://www.strobe-statement.org/)
@@ -41,6 +42,20 @@ Projetado sob uma arquitetura de **agentes modulares desacoplados**, o núcleo d
    SIM-DO / SIH-RD              Padronização CID/CBO         Tabelas & Resumo             Relatório HTML + CSV
    (microdatasus)               Idade, Faixa & Ano           Descritivo Offline           (knitr / rmarkdown)
 ```
+
+---
+
+## 📦 Instalação
+
+[![statsdatasus status badge](https://abreunicole.r-universe.dev/badges/statsdatasus)](https://abreunicole.r-universe.dev/statsdatasus)
+
+Você pode instalar a versão compilada do **`statsdatasus`** diretamente pelo **R-Universe** usando o `install.packages()` nativo do R (recomendado, sem depender do `remotes` ou limites de API):
+
+```r
+install.packages(
+  "statsdatasus",
+  repos = c("[https://abreunicole.r-universe.dev](https://abreunicole.r-universe.dev)", "[https://cloud.r-project.org](https://cloud.r-project.org)")
+)
 
 ---
 

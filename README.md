@@ -1,9 +1,5 @@
-<p align="center">
-  <img src="man/figures/Banner-statsdatasus.png" alt="statsdatasus banner" width="100%" />
-</p>
-
 <h1 align="center">
-  <img src="man/figures/logo-statsdatasus.png" height="24" alt="logo" />
+  <img src="man/figures/logo.png" height="24" alt="logo" />
   statsdatasus
   <img src="https://img.shields.io/badge/R-%3E%3D4.1.0-blue.svg" alt="R version" />
 </h1>

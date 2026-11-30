@@ -2,7 +2,8 @@
 
 ## Authors
 
-- **Nicole Abreu**. Author, maintainer.
+- **[Nicole Abreu](https://github.com/abreunicole)**. Author,
+  maintainer.
 
 - **Kaique Oires**. Author.
 

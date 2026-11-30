@@ -3,7 +3,7 @@
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top bg-primary" data-bs-theme="dark" aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">statsdatasus</a>
 
@@ -18,6 +18,7 @@
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/abreunicole/statsdatasus" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -29,9 +30,9 @@
     </div>
 
     <div class="section level2">
-      <h2 id="all-functions">All functions<a class="anchor" aria-label="anchor" href="#all-functions"></a></h2>
+      <h2 id="agentes-modulares-do-pipeline">Agentes Modulares do Pipeline<a class="anchor" aria-label="anchor" href="#agentes-modulares-do-pipeline"></a></h2>
 
-
+      <div class="section-desc"><p>Funções principais para extração, limpeza, síntese estatística e geração de relatórios.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -40,13 +41,6 @@
 
       <dl><dt>
 
-          <code><a href="ag_clean_datasus.html">ag_clean_datasus()</a></code>
-
-        </dt>
-        <dd>Agente de Limpeza e Higienização Universal (DataCleaner)</dd>
-
-        <dt>
-
           <code><a href="ag_fetch_datasus.html">ag_fetch_datasus()</a></code>
 
         </dt>
@@ -54,10 +48,10 @@
 
         <dt>
 
-          <code><a href="ag_report_generate.html">ag_report_generate()</a></code>
+          <code><a href="ag_clean_datasus.html">ag_clean_datasus()</a></code>
 
         </dt>
-        <dd>Gerador de Relatório Epidemiológico Automatizado (Otimizado para PDF)</dd>
+        <dd>Agente de Limpeza e Higienização Universal (DataCleaner)</dd>
 
         <dt>
 
@@ -65,12 +59,19 @@
 
         </dt>
         <dd>Resumo Estatístico Descritivo Local (Offline)</dd>
+
+        <dt>
+
+          <code><a href="ag_report_generate.html">ag_report_generate()</a></code>
+
+        </dt>
+        <dd>Gerador de Relatório Epidemiológico Automatizado (Otimizado para PDF)</dd>
       </dl></div>
   </main></div>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Nicole Abreu, Kaique Oires.</p>
+  <p>Developed by <a href="https://github.com/abreunicole" class="external-link">Nicole Abreu</a>, Kaique Oires.</p>
 </div>
 
 <div class="pkgdown-footer-right">

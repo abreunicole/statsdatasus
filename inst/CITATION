@@ -7,5 +7,6 @@ bibentry(
   ),
   year    = "2026",
   note    = "R package version 0.1.0",
-  url     = "https://github.com/abreunicole/statsdatasus"
+  doi     = "10.5281/zenodo.24692628",
+  url     = "https://abreunicole.github.io/statsdatasus/"
 )

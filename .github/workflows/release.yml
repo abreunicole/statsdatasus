@@ -1,0 +1,42 @@
+name: Cria Release Automatica
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'DESCRIPTION'
+
+permissions:
+  contents: write
+
+jobs:
+  auto-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixa repositorio
+        uses: actions/checkout@v4
+
+      - name: Le versao do DESCRIPTION
+        id: pkg
+        run: |
+          VERSION=$(grep "^Version:" DESCRIPTION | awk '{print $2}' | tr -d '\r')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "tag=v$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Verifica se a tag ja existe
+        id: check_tag
+        run: |
+          if git rev-parse "${{ steps.pkg.outputs.tag }}" >/dev/null 2>&1; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Publica nova Release no GitHub
+        if: steps.check_tag.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.tag }}
+          name: "statsdatasus ${{ steps.pkg.outputs.tag }}"
+          generate_release_notes: true

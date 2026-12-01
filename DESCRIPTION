@@ -14,13 +14,11 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports: 
     dplyr,
-    ellmer,
-    httr2,
-    knitr,
     lubridate,
-    rmarkdown,
-    stringr,
-    utils
-Depends: 
-    microdatasus
+    stringr
+Depends:
+    R (>= 4.1.0)
+Suggests:
+    microdatasus,
+    testthat (>= 3.0.0)
 URL: https://abreunicole.github.io/statsdatasus/

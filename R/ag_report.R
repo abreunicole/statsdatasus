@@ -1,11 +1,11 @@
-#' Gerador de Relatório Epidemiológico Automatizado (Otimizado para PDF)
+#' Gerador de Relatorio Epidemiologico Automatizado (Otimizado para PDF)
 #'
-#' @param uf Texto identificando a região, UF ou recorte do estudo
-#' @param tabela_resumo Dataframe único ou lista nomeada de dataframes
+#' @param uf Texto identificando a regiao, UF ou recorte do estudo
+#' @param tabela_resumo Dataframe unico ou lista nomeada de dataframes
 #' @param parecer_llm Texto interpretativo gerado por ag_stats_interpret()
-#' @param output_dir Diretório de saída para salvar o arquivo HTML
-#' @param nome_arquivo Nome opcional do arquivo de saída (sem extensão)
-#' @return Caminho invisível do arquivo HTML gerado
+#' @param output_dir Diretorio de saida para salvar o arquivo HTML
+#' @param nome_arquivo Nome opcional do arquivo de saida (sem extensao)
+#' @return Caminho invisivel do arquivo HTML gerado
 #' @export
 ag_report_generate <- function(uf,
                                tabela_resumo,
@@ -19,38 +19,38 @@ ag_report_generate <- function(uf,
   limpar_titulo_pt <- function(txt) {
     txt <- gsub("_", " ", as.character(txt))
     txt <- gsub("\\bCentro Oeste\\b", "Centro-Oeste", txt, ignore.case = TRUE)
-    txt <- gsub("\\bSobrevoo SIM\\b", "Sobrevoo Epidemiológico (SIM-DO)", txt, ignore.case = TRUE)
+    txt <- gsub("\\bSobrevoo SIM\\b", "Sobrevoo Epidemiol\u00f3gico (SIM-DO)", txt, ignore.case = TRUE)
     txt <- gsub("\\bSobrevoo SIH\\b", "Sobrevoo Hospitalar (SIH-RD)", txt, ignore.case = TRUE)
     gsub("\\s+", " ", trimws(txt))
   }
 
   limpar_colunas_pt <- function(df) {
     mapa_nomes <- c(
-      "Fungo_Nome" = "Etiologia Fúngica (CID-10)",
-      "fungo_nome" = "Etiologia Fúngica (CID-10)",
-      "cid_3d" = "CID-10 (3 dígitos)",
-      "cid_4d" = "CID-10 (4 dígitos)",
-      "Status_Imunologico" = "Perfil Imunológico",
-      "status_imunologico" = "Perfil Imunológico",
-      "Abrangencia" = "Abrangência Clínica",
-      "abrangencia" = "Abrangência Clínica",
-      "obitos" = "Óbitos (n)",
-      "internacoes" = "Internações (n)",
+      "Fungo_Nome" = "Etiologia F\u00fangica (CID-10)",
+      "fungo_nome" = "Etiologia F\u00fangica (CID-10)",
+      "cid_3d" = "CID-10 (3 d\u00edgitos)",
+      "cid_4d" = "CID-10 (4 d\u00edgitos)",
+      "Status_Imunologico" = "Perfil Imunol\u00f3gico",
+      "status_imunologico" = "Perfil Imunol\u00f3gico",
+      "Abrangencia" = "Abrang\u00eancia Cl\u00ednica",
+      "abrangencia" = "Abrang\u00eancia Cl\u00ednica",
+      "obitos" = "\u00d3bitos (n)",
+      "internacoes" = "Interna\u00e7\u00f5es (n)",
       "casos" = "Casos (n)",
-      "pct" = "Proporção (%)",
-      "pct_basica" = "Causa Básica (%)",
+      "pct" = "Propor\u00e7\u00e3o (%)",
+      "pct_basica" = "Causa B\u00e1sica (%)",
       "Causa_associada" = "Causa Associada (n)",
-      "Causa_basica" = "Causa Básica (n)",
-      "uf_regi" = "UF / Região",
+      "Causa_basica" = "Causa B\u00e1sica (n)",
+      "uf_regi" = "UF / Regi\u00e3o",
       "uf" = "UF",
-      "ano_obito" = "Ano do Óbito",
+      "ano_obito" = "Ano do \u00d3bito",
       "ano" = "Ano",
       "sexo_cat" = "Sexo",
-      "faixa_etaria_cat" = "Faixa Etária",
-      "raca_cat" = "Raça / Cor",
-      "trabalho_agro_cat" = "Ocupação Agropecuária",
-      "local_ocorrencia_cat" = "Local de Ocorrência",
-      "tipo_registro" = "Tipo de Menção"
+      "faixa_etaria_cat" = "Faixa Et\u00e1ria",
+      "raca_cat" = "Ra\u00e7a / Cor",
+      "trabalho_agro_cat" = "Ocupa\u00e7\u00e3o Agropec\u00e1ria",
+      "local_ocorrencia_cat" = "Local de Ocorr\u00eancia",
+      "tipo_registro" = "Tipo de Men\u00e7\u00e3o"
     )
 
     nomes_atuais <- names(df)
@@ -68,7 +68,7 @@ ag_report_generate <- function(uf,
   titulo_limpo <- limpar_titulo_pt(uf)
 
   if (is.data.frame(tabela_resumo)) {
-    lista_tabelas <- list("Resumo dos Dados Epidemiológicos" = tabela_resumo)
+    lista_tabelas <- list("Resumo dos Dados Epidemiol\u00f3gicos" = tabela_resumo)
   } else if (is.list(tabela_resumo)) {
     lista_tabelas <- tabela_resumo
     if (is.null(names(lista_tabelas))) {
@@ -96,7 +96,7 @@ ag_report_generate <- function(uf,
 
     ths <- paste0("<th>", names(df_fmt), "</th>", collapse = "")
     trs <- apply(df_fmt, 1, function(linha) {
-      tds <- paste0("<td>", ifelse(is.na(linha) | linha == "NA", "—", linha), "</td>", collapse = "")
+      tds <- paste0("<td>", ifelse(is.na(linha) | linha == "NA", "\u2014", linha), "</td>", collapse = "")
       paste0("<tr>", tds, "</tr>")
     })
 
@@ -115,7 +115,7 @@ ag_report_generate <- function(uf,
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Relatório Epidemiológico - ', titulo_limpo, '</title>
+<title>Relat\u00f3rio Epidemiol\u00f3gico - ', titulo_limpo, '</title>
 <style>
   @page { size: A4 portrait; margin: 18mm 15mm 18mm 15mm; }
   body {
@@ -186,21 +186,21 @@ ag_report_generate <- function(uf,
 </head>
 <body>
   <header>
-    <h1>Relatório Epidemiológico Automatizado</h1>
+    <h1>Relat\u00f3rio Epidemiol\u00f3gico Automatizado</h1>
     <p class="subtitulo">', titulo_limpo, '</p>
   </header>
 
-  <h2>1. Síntese Estatística Automatizada</h2>
+  <h2>1. S\u00edntese Estat\u00edstica Automatizada</h2>
   <div class="parecer-box">',
     ifelse(is.null(parecer_llm) || trimws(parecer_llm) == "",
-           "Síntese estatística gerada localmente a partir dos microdados do DATASUS.",
+           "S\u00edntese estat\u00edstica gerada localmente a partir dos microdados do DATASUS.",
            parecer_llm),
   '</div>
 
   <h2>2. Tabelas Descritivas dos Achados</h2>',
   paste(blocos_tabelas_html, collapse = "\n"),
   '<footer>
-    Relatório gerado automaticamente pelo pacote <strong>statsdatasus</strong>.
+    Relat\u00f3rio gerado automaticamente pelo pacote <strong>statsdatasus</strong>.
   </footer>
 </body>
 </html>'
@@ -214,6 +214,6 @@ ag_report_generate <- function(uf,
   caminho_saida <- file.path(output_dir, paste0("relatorio_epidemiologico_", slug_arquivo, ".html"))
   writeLines(html_completo, con = caminho_saida, useBytes = TRUE)
 
-  message("[ag-report]: Relatório HTML otimizado para PDF gerado em: ", caminho_saida)
+  message("[ag-report]: Relat\u00f3rio HTML otimizado para PDF gerado em: ", caminho_saida)
   invisible(caminho_saida)
 }

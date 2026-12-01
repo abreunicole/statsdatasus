@@ -2,22 +2,22 @@
 % Please edit documentation in R/ag_stats.R
 \name{ag_stats_interpret}
 \alias{ag_stats_interpret}
-\title{Resumo Estatístico Descritivo Local (Offline)}
+\title{Resumo Estatistico Descritivo Local (Offline)}
 \usage{
 ag_stats_interpret(dados_resumo, col_cat = NULL, col_val = NULL)
 }
 \arguments{
-\item{dados_resumo}{Dataframe contendo pelo menos uma coluna de texto/categoria e uma coluna numérica de contagem}
+\item{dados_resumo}{Dataframe contendo pelo menos uma coluna de texto/categoria e uma coluna numerica de contagem}
 
-\item{col_cat}{Nome ou índice opcional da coluna de categoria (se NULL, usa a primeira coluna não numérica)}
+\item{col_cat}{Nome ou indice opcional da coluna de categoria (se NULL, usa a primeira coluna nao numerica)}
 
-\item{col_val}{Nome ou índice opcional da coluna de valores (se NULL, usa a primeira coluna numérica)}
+\item{col_val}{Nome ou indice opcional da coluna de valores (se NULL, usa a primeira coluna numerica)}
 }
 \value{
 String com o resumo descritivo dos achados
 }
 \description{
-Calcula percentuais e gera um texto descritivo automático a partir de
-uma tabela de frequências epidemiológicas, detectando automaticamente
-as colunas de categoria e de contagem numérica.
+Calcula percentuais e gera um texto descritivo automatico a partir de
+uma tabela de frequencias epidemiologicas, detectando automaticamente
+as colunas de categoria e de contagem numerica.
 }

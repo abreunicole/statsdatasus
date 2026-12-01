@@ -1,24 +1,24 @@
-#' Resumo Estatístico Descritivo Local (Offline)
+#' Resumo Estatistico Descritivo Local (Offline)
 #'
-#' Calcula percentuais e gera um texto descritivo automático a partir de
-#' uma tabela de frequências epidemiológicas, detectando automaticamente
-#' as colunas de categoria e de contagem numérica.
+#' Calcula percentuais e gera um texto descritivo automatico a partir de
+#' uma tabela de frequencias epidemiologicas, detectando automaticamente
+#' as colunas de categoria e de contagem numerica.
 #'
-#' @param dados_resumo Dataframe contendo pelo menos uma coluna de texto/categoria e uma coluna numérica de contagem
-#' @param col_cat Nome ou índice opcional da coluna de categoria (se NULL, usa a primeira coluna não numérica)
-#' @param col_val Nome ou índice opcional da coluna de valores (se NULL, usa a primeira coluna numérica)
+#' @param dados_resumo Dataframe contendo pelo menos uma coluna de texto/categoria e uma coluna numerica de contagem
+#' @param col_cat Nome ou indice opcional da coluna de categoria (se NULL, usa a primeira coluna nao numerica)
+#' @param col_val Nome ou indice opcional da coluna de valores (se NULL, usa a primeira coluna numerica)
 #' @return String com o resumo descritivo dos achados
 #' @export
 ag_stats_interpret <- function(dados_resumo, col_cat = NULL, col_val = NULL) {
   if (!is.data.frame(dados_resumo) || ncol(dados_resumo) < 2) {
-    return("Resumo estatístico gerado localmente a partir dos microdados do DATASUS.")
+    return("Resumo estatistico gerado localmente a partir dos microdados do DATASUS.")
   }
 
-  # 1. Identifica automaticamente a coluna numérica de contagem
+  # 1. Identifica automaticamente a coluna numerica de contagem
   if (is.null(col_val)) {
     num_cols <- which(vapply(dados_resumo, is.numeric, logical(1)))
     if (length(num_cols) == 0) {
-      return("Nenhuma coluna numérica encontrada na tabela para cálculo estatístico.")
+      return("Nenhuma coluna numerica encontrada na tabela para calculo estatistico.")
     }
     col_val <- num_cols[1]
   }
@@ -32,7 +32,7 @@ ag_stats_interpret <- function(dados_resumo, col_cat = NULL, col_val = NULL) {
   categorias <- as.character(dados_resumo[[col_cat]])
   valores <- suppressWarnings(as.numeric(dados_resumo[[col_val]]))
 
-  # Remove eventuais linhas de totalização se existirem ("Total", "Geral")
+  # Remove eventuais linhas de totalizacao se existirem ("Total", "Geral")
   validos <- !is.na(valores) & !tolower(trimws(categorias)) %in% c("total", "geral", "total geral")
   categorias <- categorias[validos]
   valores <- valores[validos]
@@ -40,7 +40,7 @@ ag_stats_interpret <- function(dados_resumo, col_cat = NULL, col_val = NULL) {
   total <- sum(valores, na.rm = TRUE)
 
   if (length(valores) == 0 || total == 0) {
-    return("Não foram encontrados registros válidos para o período selecionado.")
+    return("N\u00e3o foram encontrados registros validos para o periodo selecionado.")
   }
 
   idx_max <- which.max(valores)
@@ -50,7 +50,7 @@ ag_stats_interpret <- function(dados_resumo, col_cat = NULL, col_val = NULL) {
 
   paste0(
     "Foram analisados ", format(total, big.mark = ".", decimal.mark = ","),
-    " registros no total. A maior concentração ocorreu na categoria '", cat_maior,
+    " registros no total. A maior concentra\u00e7\u00e3o ocorreu na categoria '", cat_maior,
     "', representando ", pct_maior, "% do total (n = ",
     format(val_maior, big.mark = ".", decimal.mark = ","), ")."
   )

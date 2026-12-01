@@ -2,7 +2,7 @@
 % Please edit documentation in R/ag_report.R
 \name{ag_report_generate}
 \alias{ag_report_generate}
-\title{Gerador de Relatório Epidemiológico Automatizado (Otimizado para PDF)}
+\title{Gerador de Relatorio Epidemiologico Automatizado (Otimizado para PDF)}
 \usage{
 ag_report_generate(
   uf,
@@ -13,19 +13,19 @@ ag_report_generate(
 )
 }
 \arguments{
-\item{uf}{Texto identificando a região, UF ou recorte do estudo}
+\item{uf}{Texto identificando a regiao, UF ou recorte do estudo}
 
-\item{tabela_resumo}{Dataframe único ou lista nomeada de dataframes}
+\item{tabela_resumo}{Dataframe unico ou lista nomeada de dataframes}
 
 \item{parecer_llm}{Texto interpretativo gerado por ag_stats_interpret()}
 
-\item{output_dir}{Diretório de saída para salvar o arquivo HTML}
+\item{output_dir}{Diretorio de saida para salvar o arquivo HTML}
 
-\item{nome_arquivo}{Nome opcional do arquivo de saída (sem extensão)}
+\item{nome_arquivo}{Nome opcional do arquivo de saida (sem extensao)}
 }
 \value{
-Caminho invisível do arquivo HTML gerado
+Caminho invisivel do arquivo HTML gerado
 }
 \description{
-Gerador de Relatório Epidemiológico Automatizado (Otimizado para PDF)
+Gerador de Relatorio Epidemiologico Automatizado (Otimizado para PDF)
 }

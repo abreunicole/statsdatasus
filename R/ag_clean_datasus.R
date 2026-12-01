@@ -1,18 +1,26 @@
-#' Agente de Limpeza e Higienização Universal (DataCleaner)
+#' Agente de Limpeza e Higienizacao Universal (DataCleaner)
 #'
 #' Limpa e padroniza CIDs, CBOs, datas e idades provenientes do DATASUS (SIM/SIH),
 #' permitindo opcionalmente marcar um grupo de CIDs ou grande grupo da CBO de interesse.
 #'
 #' @param dados Dataframe contendo os dados brutos ou processados do DATASUS
-#' @param cid_pattern Expressão regular (RegEx) opcional para marcar o desfecho (ex: `"^B3[5-9]|^B4[0-9]|^B59"`). Padrão NULL.
-#' @param cbo_prefix Prefixo numérico opcional da CBO para marcar exposição ocupacional (ex: "^6" para agropecuária). Padrão NULL.
-#' @return Dataframe higienizado e pronto para modelagem estatística
+#' @param cid_pattern Expressao regular (RegEx) opcional para marcar o desfecho (ex: `"^B3[5-9]|^B4[0-9]|^B59"`). Padrao NULL.
+#' @param cbo_prefix Prefixo numerico opcional da CBO para marcar exposicao ocupacional (ex: "^6" para agropecuaria). Padrao NULL.
+#' @return Dataframe higienizado e pronto para modelagem estatistica
 #' @import dplyr stringr lubridate
 #' @export
-ag_clean_datasus <- function(dados, cid_pattern = NULL, cbo_prefix = NULL) {
-  message("[ag-clean]: Iniciando higienização universal das variáveis...")
+#'
+# Declara as variaveis globais
+utils::globalVariables(c(
+  "idade_anos",
+  "cid_principal_clean",
+  "ocup_principal_clean"
+))
 
-  # 1. Decodificação vetorizada de idade (SIM processado, SIH processado ou SIM bruto)
+ag_clean_datasus <- function(dados, cid_pattern = NULL, cbo_prefix = NULL) {
+  message("[ag-clean]: Iniciando higienizacao universal das variaveis...")
+
+  # 1. Decodificacao vetorizada de idade (SIM processado, SIH processado ou SIM bruto)
   idade_calc <- if ("IDADEanos" %in% names(dados)) {
     as.numeric(dados$IDADEanos)
   } else if ("IDADE" %in% names(dados) && is.numeric(dados$IDADE)) {
@@ -31,7 +39,7 @@ ag_clean_datasus <- function(dados, cid_pattern = NULL, cbo_prefix = NULL) {
     rep(NA_real_, nrow(dados))
   }
 
-  # 2. Extração universal do ano (DTOBITO no SIM ou ANO_CMPT no SIH)
+  # 2. Extracao universal do ano (DTOBITO no SIM ou ANO_CMPT no SIH)
   ano_calc <- if ("ANO_CMPT" %in% names(dados)) {
     suppressWarnings(as.integer(dados$ANO_CMPT))
   } else if ("DTOBITO" %in% names(dados)) {
@@ -46,7 +54,7 @@ ag_clean_datasus <- function(dados, cid_pattern = NULL, cbo_prefix = NULL) {
     rep(NA_integer_, nrow(dados))
   }
 
-  # 3. Coluna principal de CID e Ocupação padronizadas
+  # 3. Coluna principal de CID e Ocupacao padronizadas
   cid_alvo <- if ("CAUSABAS" %in% names(dados)) {
     as.character(dados$CAUSABAS)
   } else if ("DIAG_PRINC" %in% names(dados)) {
@@ -94,7 +102,7 @@ ag_clean_datasus <- function(dados, cid_pattern = NULL, cbo_prefix = NULL) {
       )
     )
 
-  # 4. Marcador dinâmico opcional de desfecho (CID)
+  # 4. Marcador dinamico opcional de desfecho (CID)
   if (!is.null(cid_pattern)) {
     dados_limpos <- dados_limpos |>
       dplyr::mutate(
@@ -102,7 +110,7 @@ ag_clean_datasus <- function(dados, cid_pattern = NULL, cbo_prefix = NULL) {
       )
   }
 
-  # 5. Marcador dinâmico opcional de ocupação (CBO)
+  # 5. Marcador dinamico opcional de ocupacao (CBO)
   if (!is.null(cbo_prefix)) {
     dados_limpos <- dados_limpos |>
       dplyr::mutate(
@@ -115,6 +123,6 @@ ag_clean_datasus <- function(dados, cid_pattern = NULL, cbo_prefix = NULL) {
       )
   }
 
-  message("[ag-clean]: Limpeza concluída com sucesso!")
+  message("[ag-clean]: Limpeza concluida com sucesso!")
   return(dados_limpos)
 }

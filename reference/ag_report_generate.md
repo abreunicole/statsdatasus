@@ -1,6 +1,6 @@
-# Gerador de Relatório Epidemiológico Automatizado (Otimizado para PDF)
+# Gerador de Relatorio Epidemiologico Automatizado (Otimizado para PDF)
 
-Gerador de Relatório Epidemiológico Automatizado (Otimizado para PDF)
+Gerador de Relatorio Epidemiologico Automatizado (Otimizado para PDF)
 
 ## Usage
 
@@ -18,11 +18,11 @@ ag_report_generate(
 
 - uf:
 
-  Texto identificando a região, UF ou recorte do estudo
+  Texto identificando a regiao, UF ou recorte do estudo
 
 - tabela_resumo:
 
-  Dataframe único ou lista nomeada de dataframes
+  Dataframe unico ou lista nomeada de dataframes
 
 - parecer_llm:
 
@@ -30,12 +30,12 @@ ag_report_generate(
 
 - output_dir:
 
-  Diretório de saída para salvar o arquivo HTML
+  Diretorio de saida para salvar o arquivo HTML
 
 - nome_arquivo:
 
-  Nome opcional do arquivo de saída (sem extensão)
+  Nome opcional do arquivo de saida (sem extensao)
 
 ## Value
 
-Caminho invisível do arquivo HTML gerado
+Caminho invisivel do arquivo HTML gerado

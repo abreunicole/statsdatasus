@@ -1,5 +1,5 @@
 Package: statsdatasus
-Title: Epidemiological and Statistical Pipeline for 'DATASUS' Microdata
+Title: Epidemiological and Statistical Pipeline for 'DATASUS' 'Microdata'
 Version: 0.1.0
 Authors@R: c(
     person("Nicole", "Abreu", , "nicole.abreu@sou.ufmt.br", role = c("aut", "cre")),
@@ -7,7 +7,7 @@ Authors@R: c(
   )
 Description: Modular epidemiological and statistical pipeline in R for
     extracting, cleaning, summarizing, and generating reproducible reports
-    from 'DATASUS' microdata ('SIM-DO' and 'SIH-RD').
+    from 'DATASUS' 'microdata' ('SIM-DO' and 'SIH-RD').
 License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8

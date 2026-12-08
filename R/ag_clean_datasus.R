@@ -8,6 +8,15 @@
 #' @param cbo_prefix Prefixo numerico opcional da CBO para marcar exposicao ocupacional (ex: "^6" para agropecuaria). Padrao NULL.
 #' @return Dataframe higienizado e pronto para modelagem estatistica
 #' @import dplyr stringr lubridate
+#' @examples
+#' dados_exemplo <- data.frame(
+#'   CAUSABAS = c("B410", "B450", "I219"),
+#'   OCUP = c("621005", "231105", NA),
+#'   IDADE = c("445", "460", "305"),
+#'   SEXO = c("1", "2", "1")
+#' )
+#' dados_limpos <- ag_clean_datasus(dados_exemplo)
+#' head(dados_limpos)
 #' @export
 #'
 # Declara as variaveis globais

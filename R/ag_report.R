@@ -6,6 +6,19 @@
 #' @param output_dir Diretorio de saida para salvar o arquivo HTML
 #' @param nome_arquivo Nome opcional do arquivo de saida (sem extensao)
 #' @return Caminho invisivel do arquivo HTML gerado
+#' #' @examples
+#' resumo_exemplo <- data.frame(
+#'   Categoria = c("Grupo A", "Grupo B"),
+#'   Obitos = c(12, 5)
+#' )
+#' texto <- ag_stats_interpret(resumo_exemplo)
+#' arquivo_html <- ag_report_generate(
+#'   uf = "Exemplo",
+#'   tabela_resumo = resumo_exemplo,
+#'   parecer_llm = texto,
+#'   output_dir = tempdir()
+#' )
+#' file.exists(arquivo_html)
 #' @export
 ag_report_generate <- function(uf,
                                tabela_resumo,

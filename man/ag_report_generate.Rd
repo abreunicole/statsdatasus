@@ -25,6 +25,19 @@ ag_report_generate(
 }
 \value{
 Caminho invisivel do arquivo HTML gerado
+#' @examples
+resumo_exemplo <- data.frame(
+Categoria = c("Grupo A", "Grupo B"),
+Obitos = c(12, 5)
+)
+texto <- ag_stats_interpret(resumo_exemplo)
+arquivo_html <- ag_report_generate(
+uf = "Exemplo",
+tabela_resumo = resumo_exemplo,
+parecer_llm = texto,
+output_dir = tempdir()
+)
+file.exists(arquivo_html)
 }
 \description{
 Gerador de Relatorio Epidemiologico Automatizado (Otimizado para PDF)

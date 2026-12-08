@@ -22,3 +22,4 @@ Suggests:
     microdatasus,
     testthat (>= 3.0.0)
 URL: https://abreunicole.github.io/statsdatasus/
+Config/testthat/edition: 3

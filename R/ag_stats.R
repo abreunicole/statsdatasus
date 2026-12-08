@@ -8,6 +8,12 @@
 #' @param col_cat Nome ou indice opcional da coluna de categoria (se NULL, usa a primeira coluna nao numerica)
 #' @param col_val Nome ou indice opcional da coluna de valores (se NULL, usa a primeira coluna numerica)
 #' @return String com o resumo descritivo dos achados
+#' #' @examples
+#' resumo_exemplo <- data.frame(
+#'   Categoria = c("Grupo A", "Grupo B"),
+#'   Obitos = c(12, 5)
+#' )
+#' ag_stats_interpret(resumo_exemplo)
 #' @export
 ag_stats_interpret <- function(dados_resumo, col_cat = NULL, col_val = NULL) {
   if (!is.data.frame(dados_resumo) || ncol(dados_resumo) < 2) {

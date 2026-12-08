@@ -15,6 +15,12 @@ ag_stats_interpret(dados_resumo, col_cat = NULL, col_val = NULL)
 }
 \value{
 String com o resumo descritivo dos achados
+#' @examples
+resumo_exemplo <- data.frame(
+Categoria = c("Grupo A", "Grupo B"),
+Obitos = c(12, 5)
+)
+ag_stats_interpret(resumo_exemplo)
 }
 \description{
 Calcula percentuais e gera um texto descritivo automatico a partir de
